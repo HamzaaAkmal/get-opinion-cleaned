@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comments Analysis - GetOpinion.tech</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    
+    <style>
+        /* Modern Website Design - Light Theme Only */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background-color: #f8f9fc;
+            color: #222222;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Modern Header Design */
+        .header {
+            background: #ffffff;
+            border-radius: 25px;
+            height: 70px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo-space {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #007BFF, #2D89EF);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #333333;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            background: #007BFF;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: #007BFF;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-bottom: 30px;
+        }
+
+        .content-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #222222;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #666666;
+        }
+
+        /* Search Info Banner */
+        .search-info {
+            background: linear-gradient(135deg, #007BFF, #2D89EF);
+            color: white;
+            padding: 24px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-info-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .search-info-content h3 {
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .search-info-content p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-number-primary { color: #007BFF; }
+        .stat-number-success { color: #28a745; }
+        .stat-number-warning { color: #ffc107; }
+        .stat-number-danger { color: #dc3545; }
+
+        .stat-label {
+            color: #666666;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .stat-meta {
+            font-size: 12px;
+            color: #28a745;
+        }
+
+        /* Filter Controls */
+        .filter-section {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .filter-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .filter-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #007BFF, #2D89EF);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .filter-info h3 {
+            color: #222222;
+            margin-bottom: 4px;
+            font-size: 20px;
+        }
+
+        .filter-info p {
+            color: #666666;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .filter-controls {
+            display: grid;
+            grid-template-columns: 1fr auto auto auto;
+            gap: 16px;
+            align-items: end;
+            margin-bottom: 16px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            color: #222222;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .filter-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-input:focus {
+            outline: none;
+            border-color: #007BFF;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        .filter-select {
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .filter-btn {
+            background: linear-gradient(135deg, #007BFF, #2D89EF);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,123,255,0.3);
+        }
+
+        /* Comments Display */
+        .comments-container {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .comments-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .comments-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .comments-title h3 {
+            color: #222222;
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .comments-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            background: #e1e5e9;
+            color: #222222;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .action-btn-primary {
+            background: #007BFF;
+            color: white;
+        }
+
+        .action-btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        /* Comment Item */
+        .comment-item {
+            border: 1px solid #e1e5e9;
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 16px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .comment-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .comment-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #666666;
+            font-size: 14px;
+        }
+
+        .comment-platform {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .platform-youtube {
+            background: rgba(255,0,0,0.1);
+            color: #ff0000;
+        }
+
+        .platform-reddit {
+            background: rgba(255,69,0,0.1);
+            color: #ff4500;
+        }
+
+        .comment-sentiment {
+            text-align: right;
+        }
+
+        .sentiment-score {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .sentiment-positive { color: #28a745; }
+        .sentiment-neutral { color: #ffc107; }
+        .sentiment-negative { color: #dc3545; }
+
+        .sentiment-label {
+            font-size: 12px;
+            color: #666666;
+        }
+
+        .comment-content {
+            color: #222222;
+            line-height: 1.7;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .comment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .comment-stats {
+            display: flex;
+            gap: 16px;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .comment-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .comment-btn-like {
+            background: rgba(40,167,69,0.1);
+            color: #28a745;
+        }
+
+        .comment-btn-copy {
+            background: rgba(0,123,255,0.1);
+            color: #007BFF;
+        }
+
+        .comment-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        /* Pagination */
+        .pagination {
+            margin-top: 32px;
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid #e1e5e9;
+        }
+
+        .pagination-btn {
+            background: #e1e5e9;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin: 0 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: #007BFF;
+            color: white;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-info {
+            margin: 0 24px;
+            color: #666666;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Loading State */
+        .loading-state {
+            text-align: center;
+            padding: 60px 40px;
+            color: #666666;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e1e5e9;
+            border-top: 4px solid #007BFF;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 40px;
+            color: #666666;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 24px;
+            opacity: 0.3;
+            display: block;
+        }
+
+        .empty-state h4 {
+            margin-bottom: 12px;
+            color: #222222;
+            font-size: 20px;
+        }
+
+        .empty-state p {
+            margin-bottom: 24px;
+        }
+
+        .empty-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .empty-btn {
+            background: #007BFF;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .empty-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,123,255,0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header {
+                height: auto;
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .nav-link {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+
+            .content-card, .filter-section, .comments-container {
+                padding: 25px;
+            }
+
+            .page-title {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .filter-controls {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .comments-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .comments-actions {
+                justify-content: center;
+            }
+
+            .comment-header {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .comment-meta {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .comment-footer {
+                flex-direction: column;
+                gap: 16px;
+                align-items: stretch;
+            }
+
+            .comment-actions {
+                justify-content: center;
+            }
+
+            .empty-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                border-radius: 20px;
+            }
+
+            .content-card, .filter-section, .comments-container {
+                border-radius: 15px;
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 1.75rem;
+            }
+
+            .stat-number {
+                font-size: 24px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comment-item {
+                padding: 16px;
+            }
+
+            .comment-content {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Modern Header Design -->
+        <header class="header">
+            <div class="logo-space">
+                <i class="fas fa-comments"></i>
+            </div>
+            <nav class="nav-links">
+                <a href="/" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/quick-search" class="nav-link">
+                    <i class="fas fa-bolt"></i>
+                    <span>Quick Search</span>
+                </a>
+                <a href="/search" class="nav-link">
+                    <i class="fas fa-search"></i>
+                    <span>Advanced Search</span>
+                </a>
+                <a href="/database" class="nav-link">
+                    <i class="fas fa-database"></i>
+                    <span>Database</span>
+                </a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-comments"></i>
+                    Comments Analysis
+                </h1>
+                <p class="page-subtitle">Detailed analysis of comments with sentiment scoring and filtering</p>
+            </div>
+
+            <!-- Search Info Banner -->
+            <div class="search-info">
+                <div class="search-info-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="search-info-content">
+                    <h3 id="searchQuery">{{ query | default('Sample Query') }}</h3>
+                    <p>Analyzing comments from {{ platforms | length if platforms else '2' }} platforms with {{ total_comments | default('1,234') }} total comments found</p>
+                </div>
+            </div>
+
+            <!-- Statistics Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number stat-number-primary" id="totalComments">{{ total_comments | default('1,234') }}</div>
+                    <div class="stat-label">Total Comments</div>
+                    <div class="stat-meta" id="avgLength">Avg: {{ avg_length | default('42') }} words</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number stat-number-success" id="positiveCount">{{ positive_count | default('892') }}</div>
+                    <div class="stat-label">Positive</div>
+                    <div class="stat-meta" id="positivePercent">{{ positive_percent | default('72') }}% of total</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number stat-number-warning" id="neutralCount">{{ neutral_count | default('231') }}</div>
+                    <div class="stat-label">Neutral</div>
+                    <div class="stat-meta" id="neutralPercent">{{ neutral_percent | default('19') }}% of total</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number stat-number-danger" id="negativeCount">{{ negative_count | default('111') }}</div>
+                    <div class="stat-label">Negative</div>
+                    <div class="stat-meta" id="negativePercent">{{ negative_percent | default('9') }}% of total</div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-header">
+                    <div class="filter-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <div class="filter-info">
+                        <h3>Filter Comments</h3>
+                        <p>Filter and sort comments by sentiment, platform, or content</p>
+                    </div>
+                </div>
+
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label>Search Comments</label>
+                        <input 
+                            type="text" 
+                            id="commentSearchInput" 
+                            class="filter-input"
+                            placeholder="Search within comment text..."
+                            onkeyup="filterComments()"
+                        >
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Sentiment</label>
+                        <select id="sentimentFilter" class="filter-select" onchange="filterComments()">
+                            <option value="all">All Sentiments</option>
+                            <option value="positive">Positive</option>
+                            <option value="neutral">Neutral</option>
+                            <option value="negative">Negative</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Platform</label>
+                        <select id="platformFilter" class="filter-select" onchange="filterComments()">
+                            <option value="all">All Platforms</option>
+                            <option value="youtube">YouTube</option>
+                            <option value="reddit">Reddit</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <button id="resetFiltersBtn" class="filter-btn" onclick="resetFilters()">
+                            <i class="fas fa-undo"></i>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comments Container -->
+            <div class="comments-container">
+                <div class="comments-header">
+                    <div class="comments-title">
+                        <i class="fas fa-list" style="color: #007BFF; font-size: 20px;"></i>
+                        <h3>Comments</h3>
+                        <span id="filteredCount" style="color: #666666; font-size: 14px;">({{ total_comments | default('1,234') }} total)</span>
+                    </div>
+                    <div class="comments-actions">
+                        <button id="sortBtn" class="action-btn" onclick="toggleSort()">
+                            <i class="fas fa-sort"></i> Sort by Sentiment
+                        </button>
+                        <button id="exportBtn" class="action-btn action-btn-success" onclick="exportComments()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button id="shareBtn" class="action-btn action-btn-primary" onclick="shareAnalysis()">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <h4>Loading Comments</h4>
+                    <p>Analyzing sentiment and processing data...</p>
+                </div>
+
+                <!-- Comments List -->
+                <div id="commentsList">
+                    <!-- Comments will be populated here by JavaScript -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <i class="fas fa-comments"></i>
+                    <h4>No Comments Found</h4>
+                    <p>No comments match your current filter criteria. Try adjusting your filters or search terms.</p>
+                    <div class="empty-actions">
+                        <button onclick="resetFilters()" class="empty-btn">
+                            <i class="fas fa-undo"></i> Reset Filters
+                        </button>
+                        <a href="/quick-search" class="empty-btn">
+                            <i class="fas fa-search"></i> New Search
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div id="pagination" class="pagination">
+                    <button id="prevPageBtn" class="pagination-btn" onclick="changePage(-1)">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <span id="pageInfo" class="pagination-info">Page 1 of 1</span>
+                    <button id="nextPageBtn" class="pagination-btn" onclick="changePage(1)">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        let allComments = [];
+        let filteredComments = [];
+        let currentPage = 1;
+        const commentsPerPage = 10;
+        let sortDirection = 'desc'; // desc = most positive first
+
+        // Initialize comments page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadComments();
+        });
+
+        async function loadComments() {
+            const loadingState = document.getElementById('loadingState');
+            const commentsList = document.getElementById('commentsList');
+            const emptyState = document.getElementById('emptyState');
+            
+            loadingState.style.display = 'block';
+            commentsList.style.display = 'none';
+            emptyState.style.display = 'none';
+            
+            try {
+                // Simulate API call to get comments
+                // In real implementation, this would call your backend API
+                const response = await fetch('/api/comments');
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    allComments = data.comments || [];
+                } else {
+                    // Fallback: simulate comment data for demonstration
+                    allComments = generateSampleComments();
+                }
+                
+                // Display comments
+                filteredComments = [...allComments];
+                displayComments();
+                updateFilteredCount();
+                
+                loadingState.style.display = 'none';
+                
+                if (allComments.length === 0) {
+                    emptyState.style.display = 'block';
+                } else {
+                    commentsList.style.display = 'block';
+                }
+                
+            } catch (error) {
+                console.error('Error loading comments:', error);
+                loadingState.style.display = 'none';
+                
+                // Show sample data for demonstration
+                allComments = generateSampleComments();
+                filteredComments = [...allComments];
+                displayComments();
+                updateFilteredCount();
+                commentsList.style.display = 'block';
+            }
+        }
+
+        function generateSampleComments() {
+            // Generate sample comment data
+            const sampleComments = [
+                {
+                    id: 1,
+                    content: "This is exactly what I was looking for! The features mentioned here are really comprehensive and well-explained. Thanks for sharing this detailed analysis.",
+                    sentiment: 0.85,
+                    platform: 'youtube',
+                    author: 'TechEnthusiast42',
+                    timestamp: '2025-01-15T10:30:00Z',
+                    likes: 24,
+                    replies: 3
+                },
+                {
+                    id: 2,
+                    content: "Great video! I've been researching this topic for weeks and this really helped clarify things. The comparison section was particularly useful.",
+                    sentiment: 0.78,
+                    platform: 'youtube',
+                    author: 'LearnerForLife',
+                    timestamp: '2025-01-15T09:45:00Z',
+                    likes: 18,
+                    replies: 1
+                },
+                {
+                    id: 3,
+                    content: "I have mixed feelings about this. While some points are valid, I think there are better alternatives available in the market.",
+                    sentiment: 0.2,
+                    platform: 'reddit',
+                    author: 'CriticalThinker',
+                    timestamp: '2025-01-15T08:20:00Z',
+                    likes: 7,
+                    replies: 5
+                },
+                {
+                    id: 4,
+                    content: "Honestly, this didn't meet my expectations at all. The promised features seem overhyped and the actual performance is disappointing.",
+                    sentiment: -0.6,
+                    platform: 'reddit',
+                    author: 'SkepticalBuyer',
+                    timestamp: '2025-01-15T07:15:00Z',
+                    likes: 12,
+                    replies: 8
+                },
+                {
+                    id: 5,
+                    content: "Decent overview but could use more details. The basics are covered well but advanced users might want more depth.",
+                    sentiment: 0.3,
+                    platform: 'youtube',
+                    author: 'PowerUser',
+                    timestamp: '2025-01-15T06:30:00Z',
+                    likes: 9,
+                    replies: 2
+                },
+                {
+                    id: 6,
+                    content: "Amazing! This exceeded all my expectations. The quality is outstanding and the value for money is incredible. Highly recommended!",
+                    sentiment: 0.92,
+                    platform: 'youtube',
+                    author: 'HappyCustomer',
+                    timestamp: '2025-01-15T05:45:00Z',
+                    likes: 31,
+                    replies: 6
+                },
+                {
+                    id: 7,
+                    content: "Pretty standard stuff. Nothing groundbreaking but does what it promises. Can't complain but also not impressed.",
+                    sentiment: 0.1,
+                    platform: 'reddit',
+                    author: 'NeutralObserver',
+                    timestamp: '2025-01-15T04:20:00Z',
+                    likes: 4,
+                    replies: 1
+                },
+                {
+                    id: 8,
+                    content: "Terrible experience. Poor quality, misleading marketing, and unhelpful customer service. Would not recommend to anyone.",
+                    sentiment: -0.8,
+                    platform: 'reddit',
+                    author: 'DisappointedUser',
+                    timestamp: '2025-01-15T03:10:00Z',
+                    likes: 15,
+                    replies: 12
+                }
+            ];
+            
+            return sampleComments;
+        }
+
+        function filterComments() {
+            const searchTerm = document.getElementById('commentSearchInput').value.toLowerCase();
+            const sentimentFilter = document.getElementById('sentimentFilter').value;
+            const platformFilter = document.getElementById('platformFilter').value;
+            
+            filteredComments = allComments.filter(comment => {
+                // Search filter
+                const matchesSearch = !searchTerm || 
+                    comment.content.toLowerCase().includes(searchTerm) ||
+                    comment.author.toLowerCase().includes(searchTerm);
+                
+                // Sentiment filter
+                let matchesSentiment = true;
+                if (sentimentFilter === 'positive') {
+                    matchesSentiment = comment.sentiment > 0.3;
+                } else if (sentimentFilter === 'neutral') {
+                    matchesSentiment = comment.sentiment >= -0.3 && comment.sentiment <= 0.3;
+                } else if (sentimentFilter === 'negative') {
+                    matchesSentiment = comment.sentiment < -0.3;
+                }
+                
+                // Platform filter
+                const matchesPlatform = platformFilter === 'all' || comment.platform === platformFilter;
+                
+                return matchesSearch && matchesSentiment && matchesPlatform;
+            });
+            
+            currentPage = 1;
+            displayComments();
+            updateFilteredCount();
+        }
+
+        function displayComments() {
+            const commentsList = document.getElementById('commentsList');
+            const pagination = document.getElementById('pagination');
+            
+            if (filteredComments.length === 0) {
+                commentsList.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: #666666;">
+                        <i class="fas fa-search" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <h4 style="margin: 0 0 0.5rem 0;">No Comments Match Your Filters</h4>
+                        <p style="margin: 0;">Try adjusting your search terms or filters.</p>
+                    </div>
+                `;
+                pagination.style.display = 'none';
+                return;
+            }
+            
+            const startIndex = (currentPage - 1) * commentsPerPage;
+            const endIndex = startIndex + commentsPerPage;
+            const pageComments = filteredComments.slice(startIndex, endIndex);
+            
+            const commentsHTML = pageComments.map(comment => {
+                const sentimentClass = comment.sentiment > 0.3 ? 'sentiment-positive' : 
+                                     comment.sentiment >= -0.3 ? 'sentiment-neutral' : 'sentiment-negative';
+                const sentimentLabel = comment.sentiment > 0.3 ? 'Positive' : 
+                                      comment.sentiment >= -0.3 ? 'Neutral' : 'Negative';
+                const sentimentScore = Math.round((comment.sentiment + 1) * 50); // Convert to 0-100 scale
+                
+                const platformClass = comment.platform === 'youtube' ? 'platform-youtube' : 'platform-reddit';
+                const platformIcon = comment.platform === 'youtube' ? 'fab fa-youtube' : 'fab fa-reddit';
+                
+                return `
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-meta">
+                                <span class="comment-platform ${platformClass}">
+                                    <i class="${platformIcon}"></i>
+                                    ${comment.platform.toUpperCase()}
+                                </span>
+                                <span><i class="fas fa-user"></i> ${comment.author}</span>
+                                <span><i class="fas fa-clock"></i> ${new Date(comment.timestamp).toLocaleDateString()}</span>
+                            </div>
+                            <div class="comment-sentiment">
+                                <div class="sentiment-score ${sentimentClass}">${sentimentScore}%</div>
+                                <div class="sentiment-label">${sentimentLabel}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="comment-content">
+                            ${comment.content}
+                        </div>
+                        
+                        <div class="comment-footer">
+                            <div class="comment-stats">
+                                <span><i class="fas fa-thumbs-up"></i> ${comment.likes} likes</span>
+                                <span><i class="fas fa-reply"></i> ${comment.replies} replies</span>
+                                <span><i class="fas fa-clock"></i> ${formatTimeAgo(comment.timestamp)}</span>
+                            </div>
+                            <div class="comment-actions">
+                                <button class="comment-btn comment-btn-like" onclick="likeComment(${comment.id})">
+                                    <i class="fas fa-heart"></i> Like
+                                </button>
+                                <button class="comment-btn comment-btn-copy" onclick="copyComment(${comment.id})">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            commentsList.innerHTML = commentsHTML;
+            
+            // Update pagination
+            const totalPages = Math.ceil(filteredComments.length / commentsPerPage);
+            if (totalPages > 1) {
+                pagination.style.display = 'block';
+                document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages}`;
+                document.getElementById('prevPageBtn').disabled = currentPage === 1;
+                document.getElementById('nextPageBtn').disabled = currentPage === totalPages;
+            } else {
+                pagination.style.display = 'none';
+            }
+        }
+
+        function formatTimeAgo(timestamp) {
+            const now = new Date();
+            const commentTime = new Date(timestamp);
+            const diffInHours = Math.floor((now - commentTime) / (1000 * 60 * 60));
+            
+            if (diffInHours < 1) return 'Just now';
+            if (diffInHours < 24) return `${diffInHours}h ago`;
+            
+            const diffInDays = Math.floor(diffInHours / 24);
+            if (diffInDays < 7) return `${diffInDays}d ago`;
+            
+            return commentTime.toLocaleDateString();
+        }
+
+        function updateFilteredCount() {
+            document.getElementById('filteredCount').textContent = `(${filteredComments.length} of ${allComments.length})`;
+        }
+
+        function resetFilters() {
+            document.getElementById('commentSearchInput').value = '';
+            document.getElementById('sentimentFilter').value = 'all';
+            document.getElementById('platformFilter').value = 'all';
+            
+            filteredComments = [...allComments];
+            currentPage = 1;
+            displayComments();
+            updateFilteredCount();
+        }
+
+        function toggleSort() {
+            sortDirection = sortDirection === 'desc' ? 'asc' : 'desc';
+            
+            filteredComments.sort((a, b) => {
+                return sortDirection === 'desc' ? b.sentiment - a.sentiment : a.sentiment - b.sentiment;
+            });
+            
+            const sortBtn = document.getElementById('sortBtn');
+            sortBtn.innerHTML = sortDirection === 'desc' ? 
+                '<i class="fas fa-sort-amount-down"></i> Most Positive' : 
+                '<i class="fas fa-sort-amount-up"></i> Most Negative';
+            
+            currentPage = 1;
+            displayComments();
+        }
+
+        function changePage(direction) {
+            const totalPages = Math.ceil(filteredComments.length / commentsPerPage);
+            currentPage += direction;
+            
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            
+            displayComments();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function likeComment(commentId) {
+            // Simulate liking a comment
+            const comment = allComments.find(c => c.id === commentId);
+            if (comment) {
+                comment.likes++;
+                displayComments();
+                
+                // Show feedback
+                showToast('Comment liked!', 'success');
+            }
+        }
+
+        function copyComment(commentId) {
+            const comment = allComments.find(c => c.id === commentId);
+            if (comment) {
+                navigator.clipboard.writeText(comment.content).then(() => {
+                    showToast('Comment copied to clipboard!', 'success');
+                }).catch(() => {
+                    showToast('Failed to copy comment', 'error');
+                });
+            }
+        }
+
+        function exportComments() {
+            // Simulate exporting comments
+            showToast('Exporting comments as CSV...', 'info');
+            // In real implementation: create and download CSV file
+        }
+
+        function shareAnalysis() {
+            // Simulate sharing analysis
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Comments Analysis',
+                    text: `Analysis of ${allComments.length} comments with sentiment scores`,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback: copy URL to clipboard
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    showToast('Analysis URL copied to clipboard!', 'success');
+                });
+            }
+        }
+
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? '#28a745' : 
+                           type === 'error' ? '#dc3545' : '#007BFF';
+            
+            toast.style.cssText = `
+                position: fixed; top: 20px; right: 20px; z-index: 10000;
+                background: ${bgColor}; color: white; padding: 1rem 1.5rem;
+                border-radius: 8px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                document.body.removeChild(toast);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
