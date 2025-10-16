@@ -17,6 +17,7 @@ class AIService:
         else:
             self.model = None
             print("⚠️  Gemini API key not configured - AI features will be disabled")
+            
     
     def is_available(self):
         """Check if AI service is available"""

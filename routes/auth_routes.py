@@ -79,6 +79,7 @@ def login_page():
     if request.method == 'GET':
         return render_template('login.html')
     
+    
     elif request.method == 'POST':
         try:
             # Get form data

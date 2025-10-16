@@ -2510,3 +2510,35 @@
 2025-10-16 15:19:41,129 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 15:19:41] "GET / HTTP/1.1" 200 -
 2025-10-16 15:19:45,360 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 15:19:45] "GET /quick-search HTTP/1.1" 200 -
 2025-10-16 15:19:45,479 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 15:19:45] "[36mGET /static/js/script_test.js HTTP/1.1[0m" 304 -
+2025-10-16 15:58:26,208 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-16 15:58:26,210 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-10-16 16:07:42,811 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:07:42] "GET / HTTP/1.1" 200 -
+2025-10-16 16:07:50,387 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:07:50] "[32mGET / HTTP/1.1[0m" 302 -
+2025-10-16 16:07:50,585 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:07:50] "GET /login HTTP/1.1" 200 -
+2025-10-16 16:07:52,758 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:07:52] "GET /static/favicon.svg HTTP/1.1" 200 -
+2025-10-16 16:08:10,046 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:08:10] "POST /login HTTP/1.1" 200 -
+2025-10-16 16:08:11,102 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:08:11] "GET / HTTP/1.1" 200 -
+2025-10-16 16:08:14,147 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:08:14] "[36mGET /static/favicon.svg HTTP/1.1[0m" 304 -
+2025-10-16 16:08:16,689 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:08:16] "GET /quick-search HTTP/1.1" 200 -
+2025-10-16 16:08:16,811 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:08:16] "GET /static/js/script_test.js HTTP/1.1" 200 -
+2025-10-16 16:08:16,833 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:08:16] "[36mGET /static/favicon.svg HTTP/1.1[0m" 304 -
+2025-10-16 16:09:05,251 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:09:05] "POST /api/quick-search HTTP/1.1" 200 -
+2025-10-16 16:10:46,124 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:10:46] "POST /api/generate-report HTTP/1.1" 200 -
+2025-10-16 16:11:03,699 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:11:03] "GET /api/download-report/report_is_it_good_to_buy_silver_in_2025_20251016_161046.docx HTTP/1.1" 200 -
+2025-10-16 16:11:40,388 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-16 16:11:40,389 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-10-16 16:11:55,647 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:11:55] "GET / HTTP/1.1" 200 -
+2025-10-16 16:11:55,922 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:11:55] "[36mGET /static/favicon.svg HTTP/1.1[0m" 304 -
+2025-10-16 16:11:58,235 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:11:58] "GET /quick-search HTTP/1.1" 200 -
+2025-10-16 16:11:58,274 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:11:58] "[36mGET /static/js/script_test.js HTTP/1.1[0m" 304 -
+2025-10-16 16:11:58,347 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:11:58] "[36mGET /static/favicon.svg HTTP/1.1[0m" 304 -
+2025-10-16 16:12:00,103 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:12:00] "GET /search HTTP/1.1" 200 -
+2025-10-16 16:12:00,214 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:12:00] "[36mGET /static/favicon.svg HTTP/1.1[0m" 304 -
+2025-10-16 16:12:01,240 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:12:01] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-10-16 16:12:01,269 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:12:01] "GET /login HTTP/1.1" 200 -
+2025-10-16 16:12:01,340 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:12:01] "[36mGET /static/favicon.svg HTTP/1.1[0m" 304 -
+2025-10-16 16:12:19,005 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:12:19] "POST /login HTTP/1.1" 200 -
+2025-10-16 16:12:20,060 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:12:20] "GET / HTTP/1.1" 200 -
+2025-10-16 16:12:20,147 - werkzeug - INFO - 127.0.0.1 - - [16/Oct/2025 16:12:20] "[36mGET /static/favicon.svg HTTP/1.1[0m" 304 -
